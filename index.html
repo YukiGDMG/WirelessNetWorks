@@ -58,12 +58,12 @@
         <div id="start-screen" class="card-bg glass-panel bg-white/75 rounded-2xl shadow-lg shadow-slate-900/5 border border-white/80 p-8 space-y-6 transition-colors duration-300">
             <div class="text-center">
                 <h2 class="card-title text-xl font-bold text-slate-700 mb-1 transition-colors duration-300">請選擇您要練習的單元與出題數</h2>
-                <p class="card-sub text-slate-500 text-sm transition-colors duration-300">期末主戰場在 5～7 章，1～4 章可點開伸縮框選取</p>
+                <p class="card-sub text-slate-500 text-sm transition-colors duration-300">期末主戰場在 5～8 章，1～4 章可點開伸縮框選取</p>
             </div>
 
             <!-- 單元勾選清單 -->
             <div class="space-y-4 max-w-lg mx-auto">
-                <!-- 期末考重點區（5, 6, 7） -->
+                <!-- 期末考重點區（5, 6, 7, 8） -->
                 <div class="space-y-2.5">
                     <div class="flex items-center justify-between px-1">
                         <span class="text-xs font-bold tracking-wider uppercase text-indigo-600 dark:text-indigo-400">期末考範圍</span>
@@ -89,6 +89,13 @@
                         <div>
                             <span class="unit-title font-bold text-slate-800 block transition-colors duration-300">單元七：Wi-Fi 世代演進、聚合、OFDMA 與 6 GHz</span>
                             <span class="unit-desc text-xs text-slate-500 transition-colors duration-300">A-MPDU、BSS Coloring、TWT、6 GHz 與 Wi-Fi 6/7/8 (40題)</span>
+                        </div>
+                    </label>
+                    <label class="unit-label glass-panel flex items-center gap-3 p-4 rounded-xl border border-slate-200/80 bg-white/55 cursor-pointer transition-all duration-200">
+                        <input type="checkbox" name="unit-select" value="unit8" checked onchange="onUnitSelectionChange()" tabindex="-1" class="w-5 h-5 text-indigo-600 rounded focus:ring-indigo-500">
+                        <div>
+                            <span class="unit-title font-bold text-slate-800 block transition-colors duration-300">單元八：無線網路安全與 IEEE 802.11 加密機制</span>
+                            <span class="unit-desc text-xs text-slate-500 transition-colors duration-300">WEP/WPA/WPA2/WPA3、SAE、OWE、802.1X/EAP 與 PMF (35題)</span>
                         </div>
                     </label>
                 </div>
@@ -142,12 +149,12 @@
                     <label for="question-count-slider" class="card-title font-semibold text-slate-700 text-sm transition-colors duration-300">每次測驗出題數：</label>
                     <span id="slider-value-display" class="text-indigo-600 font-bold text-lg">20 題</span>
                 </div>
-                <input type="range" id="question-count-slider" min="1" max="120" value="20" tabindex="-1"
+                <input type="range" id="question-count-slider" min="1" max="155" value="20" tabindex="-1"
                        class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-indigo-600"
                        oninput="updateSliderDisplay()">
                 <div class="flex justify-between text-xs text-slate-400">
                     <span>1 題</span>
-                    <span id="slider-max-label">全部 (120 題)</span>
+                    <span id="slider-max-label">全部 (155 題)</span>
                 </div>
             </div>
 
@@ -237,6 +244,7 @@
     <script src="unit5.js"></script>
     <script src="unit6.js"></script>
     <script src="unit7.js"></script>
+    <script src="unit8.js"></script>
 
     <script>
         // 全域攔截 Tab 鍵，確保任何東西都無法透過 Tab 聚焦
@@ -253,7 +261,8 @@
             unit4: typeof unit4Data !== 'undefined' ? unit4Data : [],
             unit5: typeof unit5Data !== 'undefined' ? unit5Data : [],
             unit6: typeof unit6Data !== 'undefined' ? unit6Data : [],
-            unit7: typeof unit7Data !== 'undefined' ? unit7Data : []
+            unit7: typeof unit7Data !== 'undefined' ? unit7Data : [],
+            unit8: typeof unit8Data !== 'undefined' ? unit8Data : []
         };
 
         let currentQuizQuestions = [];
